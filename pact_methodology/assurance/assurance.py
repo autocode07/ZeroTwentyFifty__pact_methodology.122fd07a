@@ -63,20 +63,20 @@ class Assurance:
         provider_name: str,
         coverage: Coverage | None = None,
         level: Level | None = None,
-        boundary: Boundary | None = None,
+        boundary: None | Boundary = None,
         completed_at: DateTime | None = None,
-        standard_name: str | None = None,
+        standard_name: None | str = None,
         comments: str | None = None,
     ):
         if not isinstance(assurance, bool):
             raise ValueError("assurance must be a boolean")
         if not isinstance(provider_name, str):
             raise ValueError("provider_name must be a string")
-        if coverage is not None and not isinstance(coverage, Coverage):
+        if not isinstance(coverage, Coverage) and coverage is not None:
             raise ValueError("coverage must be an instance of Coverage")
         if level is not None and not isinstance(level, Level):
             raise ValueError("level must be an instance of Level")
-        if boundary is not None and not isinstance(boundary, Boundary):
+        if not isinstance(boundary, Boundary) and boundary is not None:
             raise ValueError("boundary must be an instance of Boundary")
         if completed_at is not None and not isinstance(completed_at, DateTime):
             raise ValueError("completed_at must be an instance of DateTime")
