@@ -313,8 +313,6 @@ class CarbonFootprint:
 
     @primary_data_share.setter
     def primary_data_share(self, value):
-        if not isinstance(value, (int, float)) and value is not None:
-            raise ValueError("primary_data_share must be a number")
         self._primary_data_share = value
 
     @property
