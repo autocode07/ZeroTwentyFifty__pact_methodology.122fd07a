@@ -87,38 +87,15 @@ class CarbonFootprint:
         biogenic_accounting_methodology=None,
         product_or_sector_specific_rules=None
     ):
-        self.declared_unit = declared_unit
-        self.unitary_product_amount = unitary_product_amount
-        self.p_cf_excluding_biogenic = p_cf_excluding_biogenic
-        self.fossil_ghg_emissions = fossil_ghg_emissions
-        self.fossil_carbon_content = fossil_carbon_content
-        self.biogenic_carbon_content = biogenic_carbon_content
-        self.characterization_factors = characterization_factors
-        self.ipcc_characterization_factors_sources = ipcc_characterization_factors_sources
-        self.cross_sectoral_standards_used = cross_sectoral_standards_used
-        self.boundary_processes_description = boundary_processes_description
-        self.exempted_emissions_percent = exempted_emissions_percent
-        self.exempted_emissions_description = exempted_emissions_description
-        self.reference_period = reference_period
-        self.packaging_emissions_included = packaging_emissions_included
-        self.geographical_scope = geographical_scope
-        self.p_cf_including_biogenic = p_cf_including_biogenic
-        self.primary_data_share = primary_data_share
-        self.dqi = dqi
         self.d_luc_ghg_emissions = d_luc_ghg_emissions
-        self.land_management_ghg_emissions = land_management_ghg_emissions
-        self.other_biogenic_ghg_emissions = other_biogenic_ghg_emissions
-        self.biogenic_carbon_withdrawal = biogenic_carbon_withdrawal
-        self.iluc_ghg_emissions = iluc_ghg_emissions
-        self.aircraft_ghg_emissions = aircraft_ghg_emissions
-        self.packaging_ghg_emissions = packaging_ghg_emissions
-        self.allocation_rules_description = allocation_rules_description
-        self.uncertainty_assessment_description = uncertainty_assessment_description
+        self.dqi = dqi
+        self.p_cf_including_biogenic = p_cf_including_biogenic
         self.assurance = assurance
-        self.biogenic_accounting_methodology = biogenic_accounting_methodology
-        self.product_or_sector_specific_rules = product_or_sector_specific_rules
-
-        required_attributes_before_2025 = ["primary_data_share", "dqi"]
+        self.cross_sectoral_standards_used = cross_sectoral_standards_used
+        self.aircraft_ghg_emissions = aircraft_ghg_emissions
+        self.characterization_factors = characterization_factors
+        self.packaging_emissions_included = packaging_emissions_included
+        self.unitary_product_amount = unitary_product_amount
         required_attributes_after_2025 = [
             "primary_data_share",
             "dqi",
@@ -129,6 +106,7 @@ class CarbonFootprint:
             "biogenic_carbon_withdrawal",
             "biogenic_accounting_methodology",
         ]
+        self.allocation_rules_description = allocation_rules_description
 
         if reference_period.includes_2025_or_later():
             for attr in required_attributes_after_2025:
@@ -144,6 +122,28 @@ class CarbonFootprint:
                 raise ValueError(
                     "At least one of 'primary_data_share' or 'dqi' must be defined for reporting periods before 2025"
                 )
+        self.land_management_ghg_emissions = land_management_ghg_emissions
+        self.exempted_emissions_description = exempted_emissions_description
+        self.ipcc_characterization_factors_sources = ipcc_characterization_factors_sources
+
+        required_attributes_before_2025 = ["primary_data_share", "dqi"]
+        self.primary_data_share = primary_data_share
+        self.biogenic_accounting_methodology = biogenic_accounting_methodology
+        self.fossil_ghg_emissions = fossil_ghg_emissions
+        self.other_biogenic_ghg_emissions = other_biogenic_ghg_emissions
+        self.geographical_scope = geographical_scope
+        self.declared_unit = declared_unit
+        self.boundary_processes_description = boundary_processes_description
+        self.uncertainty_assessment_description = uncertainty_assessment_description
+        self.fossil_carbon_content = fossil_carbon_content
+        self.packaging_ghg_emissions = packaging_ghg_emissions
+        self.iluc_ghg_emissions = iluc_ghg_emissions
+        self.p_cf_excluding_biogenic = p_cf_excluding_biogenic
+        self.product_or_sector_specific_rules = product_or_sector_specific_rules
+        self.biogenic_carbon_withdrawal = biogenic_carbon_withdrawal
+        self.biogenic_carbon_content = biogenic_carbon_content
+        self.reference_period = reference_period
+        self.exempted_emissions_percent = exempted_emissions_percent
 
     @property
     def declared_unit(self):
