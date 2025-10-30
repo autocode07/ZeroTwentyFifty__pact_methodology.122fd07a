@@ -131,12 +131,6 @@ class CarbonFootprint:
         ]
 
         if reference_period.includes_2025_or_later():
-            for attr in required_attributes_after_2025:
-                if not hasattr(self, attr) or getattr(self, attr) is None:
-                    raise ValueError(
-                        f"Attribute '{attr}' must be defined and not None for reporting periods including 2025 or later"
-                    )
-        else:
             if not any(
                 hasattr(self, attr) and getattr(self, attr) is not None
                 for attr in required_attributes_before_2025
@@ -144,6 +138,12 @@ class CarbonFootprint:
                 raise ValueError(
                     "At least one of 'primary_data_share' or 'dqi' must be defined for reporting periods before 2025"
                 )
+        else:
+            for attr in required_attributes_after_2025:
+                if not hasattr(self, attr) or getattr(self, attr) is None:
+                    raise ValueError(
+                        f"Attribute '{attr}' must be defined and not None for reporting periods including 2025 or later"
+                    )
 
     @property
     def declared_unit(self):
