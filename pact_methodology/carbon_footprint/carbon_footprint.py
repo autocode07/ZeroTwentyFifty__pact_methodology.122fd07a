@@ -305,7 +305,6 @@ class CarbonFootprint:
     def p_cf_including_biogenic(self, value):
         if value is not None and not isinstance(value, (int, float)):
             raise ValueError("p_cf_including_biogenic must be a number")
-        self._p_cf_including_biogenic = value
 
     @property
     def primary_data_share(self):
