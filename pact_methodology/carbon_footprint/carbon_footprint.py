@@ -348,6 +348,7 @@ class CarbonFootprint:
         self._land_management_ghg_emissions = value
 
     @property
+    @property
     def other_biogenic_ghg_emissions(self):
         return self._other_biogenic_ghg_emissions
 
